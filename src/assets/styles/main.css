@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/* Tokens sémantiques — switchent automatiquement clair / sombre */
+:root {
+  --bg: #0a0e14;
+  --bg-soft: #0f1620;
+  --surface: #141c28;
+  --surface-2: #1c2735;
+  --border: #283545;
+  --text: #e2e8f0;
+  --text-soft: #94a3b8;
+  --text-mute: #64748b;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f8fafc;
+    --bg-soft: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-soft: #334155;
+    --text-mute: #64748b;
+  }
+}
+
+/* Theme Tailwind v4 — alias les tokens + palette de marque */
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border-soft: var(--border);
+  --color-fg: var(--text);
+  --color-fg-soft: var(--text-soft);
+  --color-fg-mute: var(--text-mute);
+
+  --color-brand-400: #38bdf8;
+  --color-brand-500: #0ea5e9;
+  --color-brand-700: #0e7490;
+  --color-brand-900: #1e3a8a;
+  --color-accent: #f59e0b;
+}
+
+@layer base {
+  html, body { background: var(--bg); color: var(--text); }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { letter-spacing: -0.02em; line-height: 1.2; }
+  ::selection { background: rgba(56, 189, 248, 0.35); color: var(--text); }
+}
+
+@layer components {
+  .gradient-text {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0e7490 55%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .gradient-bg {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0e7490 55%, #38bdf8 100%);
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] font-semibold transition-all duration-200 text-white shadow-md shadow-sky-500/20 hover:-translate-y-0.5;
+    background: linear-gradient(135deg, #1e3a8a 0%, #0e7490 55%, #38bdf8 100%);
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] font-semibold transition-all duration-200 border;
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-ghost:hover { background: var(--surface-2); }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    @apply rounded-xl p-4 sm:p-5 transition-all duration-200;
+  }
+  .card:hover {
+    border-color: rgba(56, 189, 248, 0.5);
+    @apply -translate-y-0.5;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-5xl px-4 sm:px-6;
+  }
+  .eyebrow {
+    @apply inline-block text-[10px] font-semibold uppercase tracking-[0.18em];
+    color: var(--color-brand-400);
+  }
+  .badge {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-soft);
+    @apply inline-block text-[11px] px-2 py-0.5 rounded-full;
+  }
+  .input {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    @apply w-full px-3 py-1.5 rounded-md text-[13px] transition focus:outline-none;
+  }
+  .input:focus {
+    border-color: var(--color-brand-400);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+  }
+  .label {
+    color: var(--text-soft);
+    @apply block text-[11px] font-medium mb-1;
+  }
+}
