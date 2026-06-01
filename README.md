@@ -52,10 +52,3 @@ npm run preview
         ├── ContactView.vue
         └── NotFoundView.vue
 ```
-
-## Personnalisation
-
-- **Contenu** : tout est dans `src/data/`. Modifie ces fichiers pour adapter le site.
-- **Couleurs / style** : variables CSS en haut de `src/assets/styles/main.css` (`--primary`, `--gradient`, etc.).
-- **Mode clair** : détecté automatiquement via `prefers-color-scheme`.
-- **Formulaire de contact** : à brancher dans `src/components/ContactForm.vue` (méthode `submit`) — Formspree, EmailJS, ou une API perso.
