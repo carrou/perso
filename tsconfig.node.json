@@ -5,7 +5,6 @@
     "moduleResolution": "Bundler",
     "target": "ES2022",
     "skipLibCheck": true,
-    "noEmit": true,
     "types": ["node"]
   },
   "include": ["vite.config.ts", "vite.config.js"]
