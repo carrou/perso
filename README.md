@@ -1,54 +1,40 @@
-# Site Vitrine — Vue 3
+# Site perso — Vue 3 + TypeScript
 
-Site vitrine statique construit avec Vue 3, Vue Router et Vite.
+Site vitrine statique construit avec Vue 3, Vue Router, TypeScript, Vite et Tailwind CSS v4. Servi en production via une image Docker nginx.
 
-## Démarrer
+## Stack
 
-```bash
-npm install
-npm run dev
-```
-
-Ouvre http://localhost:5173
-
-## Build production
-
-```bash
-npm run build
-npm run preview
-```
+- **Vue 3** + **Vue Router 4**
+- **TypeScript** (vérifié par `vue-tsc`)
+- **Vite 5** pour le dev/build
+- **Tailwind CSS v4** (plugin Vite)
+- **Docker** multi-stage (build node + runtime nginx)
 
 ## Arborescence
 
 ```
 .
+├── Dockerfile
+├── nginx.conf
 ├── index.html
-├── package.json
-├── vite.config.js
+├── vite.config.ts
+├── tsconfig.json
 ├── public/
-│   └── favicon.svg
 └── src/
-    ├── main.js                 # Point d'entrée
-    ├── App.vue                 # Layout (header + router-view + footer)
-    ├── router/index.js         # Routes
-    ├── assets/styles/main.css  # Variables CSS + styles globaux
-    ├── data/                   # ⬅️ À COMPLÉTER : contenu du site
-    │   ├── site.js             # Nom, email, liens, navigation
-    │   ├── services.js         # Liste des services
-    │   ├── projects.js         # Portfolio
-    │   └── about.js            # Bio, valeurs, parcours, stats
+    ├── main.ts
+    ├── App.vue
+    ├── env.d.ts
+    ├── router/
+    ├── assets/
+    ├── data/
+    │   └── site.ts            # contenu éditorial (nom, liens, nav…)
     ├── components/
     │   ├── AppHeader.vue
     │   ├── AppFooter.vue
-    │   ├── HeroSection.vue
-    │   ├── ServiceCard.vue
-    │   ├── ProjectCard.vue
-    │   └── ContactForm.vue
+    │   ├── AppLogo.vue
+    │   └── HeroSection.vue
     └── views/
         ├── HomeView.vue
         ├── AboutView.vue
-        ├── ServicesView.vue
-        ├── ProjectsView.vue
-        ├── ContactView.vue
         └── NotFoundView.vue
 ```
